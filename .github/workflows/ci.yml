@@ -24,3 +24,8 @@ jobs:
           exit 1
       - name: Run MCP and policy retrieval tests
         run: docker compose exec -T agent python -m unittest discover -s tests -v
+      - name: Build image for scanning
+        run: docker build -t return-agent:ci .
+      - name: Trivy image scan
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.70.0 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 return-agent:ci
