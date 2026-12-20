@@ -33,10 +33,10 @@ flowchart LR
 ## 評分對照
 | 項目 | 證據 |
 |---|---|
-| S1 Agent 與工具 | [agent.py](agent.py)（agent loop、`MAX_STEPS = 10`、危險工具人工確認）、[mcp_server.py](mcp_server.py)（3 個 MCP 工具）、[tests/test_services.py](tests/test_services.py)；截圖 `docs/evidence/S1_*.png` |
-| S2 RAG 與評估 | [rag.py](rag.py)、[policies/return_policy.md](policies/return_policy.md)、[data/evaluation.json](data/evaluation.json)（10 題）、[evaluate.py](evaluate.py)；改進前 70%，見 [eval_before.json](docs/evidence/eval_before.json)、`S2_*.png` |
-| S3 自我改進 | [docs/EVAL.md](docs/EVAL.md)：70%（7/10）→ 90%（9/10）；[eval_after.json](docs/evidence/eval_after.json)、`S3_eval_after.png` |
-| S4 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)、[.github/workflows/ci.yml](.github/workflows/ci.yml)、[docs/S4.md](docs/S4.md)；截圖 `docs/evidence/S4_docker_up.png`、`S4_ci_green.png` |
+| S1 Agent 與工具 | [agent.py](agent.py)（agent loop、`MAX_STEPS = 10`、危險工具人工確認）、[mcp_server.py](mcp_server.py)（3 個 MCP 工具）、[tests/test_services.py](tests/test_services.py)；截圖：[Agent Loop](docs/evidence/S1_agent_loop.png)、[MCP 工具](docs/evidence/S1_mcp_tools.png)、[人工確認：同意](docs/evidence/S1_confirm_yes.png)、[人工確認：拒絕](docs/evidence/S1_confirm_no.png) |
+| S2 RAG 與評估 | [rag.py](rag.py)、[policies/return_policy.md](policies/return_policy.md)、[data/evaluation.json](data/evaluation.json)（10 題）、[evaluate.py](evaluate.py)；改進前 70%：[eval_before.json](docs/evidence/eval_before.json)；截圖：[RAG 檢索](docs/evidence/S2_rag.png)、[RAG 搭配 Agent](docs/evidence/S2_rag_agent.png)、[改進前評估](docs/evidence/S2_eval_before.png) |
+| S3 自我改進 | [docs/EVAL.md](docs/EVAL.md)：70%（7/10）→ 90%（9/10）；[eval_after.json](docs/evidence/eval_after.json)；截圖：[改進後 90%](docs/evidence/S3_eval_after.png) |
+| S4 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)、[.github/workflows/ci.yml](.github/workflows/ci.yml)、[docs/S4.md](docs/S4.md)；截圖：[docker compose up](docs/evidence/S4_docker_up.png)、[CI 綠燈](docs/evidence/S4_ci_green.png) |
 | S5 文件 | 本 README、[docs/GOVERNANCE.md](docs/GOVERNANCE.md)、[AGENTS.md](AGENTS.md)、[docs/AI_USAGE.md](docs/AI_USAGE.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | S6 發表 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | 加分項目 | 未實作 |
