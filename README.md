@@ -39,7 +39,7 @@ flowchart LR
 | S4 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)、[.github/workflows/ci.yml](.github/workflows/ci.yml)、[docs/S4.md](docs/S4.md)；截圖：[docker compose up](docs/evidence/S4_docker_up.png)、[CI 綠燈](docs/evidence/S4_ci_green.png) |
 | S5 文件 | 本 README、[docs/GOVERNANCE.md](docs/GOVERNANCE.md)、[AGENTS.md](AGENTS.md)、[docs/AI_USAGE.md](docs/AI_USAGE.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | S6 發表 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
-| 加分項目 | 未實作 |
+| 加分項目 | 安全：[Trivy 映像掃描](.github/workflows/ci.yml)（CI 步驟 `Trivy image scan`，結果 0 個 HIGH／CRITICAL 弱點），截圖：[掃描結果](docs/evidence/trivy_scan.png) |
 
 ## 已知限制
 - 第 3 題改進後仍未通過：回答語意正確，但評估採逐字比對，期望字串與政策原文用字不同。詳見 [docs/EVAL.md](docs/EVAL.md)。
