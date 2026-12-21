@@ -29,3 +29,17 @@ jobs:
       - name: Trivy image scan
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.70.0 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 0 return-agent:ci
+  k8s:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kustomize and kubeconform (pinned versions)
+        run: |
+          curl -sL -o kustomize.tgz "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.4.3/kustomize_v5.4.3_linux_amd64.tar.gz"
+          tar xzf kustomize.tgz kustomize
+          curl -sL -o kubeconform.tgz "https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz"
+          tar xzf kubeconform.tgz kubeconform
+      - name: kustomize build
+        run: ./kustomize build k8s > rendered.yaml
+      - name: kubeconform validate
+        run: ./kubeconform -strict -summary rendered.yaml
