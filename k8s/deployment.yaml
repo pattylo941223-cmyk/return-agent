@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: return-agent
+  labels:
+    app: return-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: return-agent
+  template:
+    metadata:
+      labels:
+        app: return-agent
+    spec:
+      containers:
+        - name: agent
+          image: return-agent:latest
+          stdin: true
+          tty: true
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: return-agent-secret
+                  key: GEMINI_API_KEY
+                  optional: true
+            - name: GEMINI_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: return-agent-config
+                  key: GEMINI_MODEL
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
