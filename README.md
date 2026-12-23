@@ -39,7 +39,14 @@ flowchart LR
 | S4 容器化與 CI | [compose.yaml](compose.yaml)、[Dockerfile](Dockerfile)、[.github/workflows/ci.yml](.github/workflows/ci.yml)、[docs/S4.md](docs/S4.md)；截圖：[docker compose up](docs/evidence/S4_docker_up.png)、[CI 綠燈](docs/evidence/S4_ci_green.png) |
 | S5 文件 | 本 README、[docs/GOVERNANCE.md](docs/GOVERNANCE.md)、[AGENTS.md](AGENTS.md)、[docs/AI_USAGE.md](docs/AI_USAGE.md)、[CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | S6 發表 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
-| 加分項目 | 安全：[Trivy 映像掃描](.github/workflows/ci.yml)（CI 步驟 `Trivy image scan`，結果 0 個 HIGH／CRITICAL 弱點），截圖：[掃描結果](docs/evidence/trivy_scan.png) |
+| 加分項目 | 安全：[Trivy 映像掃描](.github/workflows/ci.yml)（結果 0 個 HIGH／CRITICAL 弱點），截圖：[掃描結果](docs/evidence/trivy_scan.png)；K8s：[k8s/](k8s/) manifest，CI 的 `k8s` job 通過 `kustomize build` 與 `kubeconform`，截圖：[CI 結果](docs/evidence/k8s_ci.png) |
+
+## Kubernetes
+`k8s/` 內有 Deployment 與 kustomization，CI 會執行 `kustomize build` 與 `kubeconform` 驗證。金鑰不放在 repo，需自行建立 Secret：
+
+    kubectl create secret generic return-agent-secret --from-literal=GEMINI_API_KEY=你的金鑰
+
+本專案只驗證 manifest 格式，沒有實際部署到叢集。Agent 是互動式終端程式（`stdin`、`tty`），不是常駐服務。
 
 ## 已知限制
 - 第 3 題改進後仍未通過：回答語意正確，但評估採逐字比對，期望字串與政策原文用字不同。詳見 [docs/EVAL.md](docs/EVAL.md)。
